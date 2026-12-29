@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bfmdow314vvyn"]
+
+[ext_resource type="Script" uid="uid://dqmb04hfrjtbt" path="res://ButtonScript.cs" id="1_ig7tw"]
+
+[node name="Node2D" type="Node2D" unique_id=284072996]
+script = ExtResource("1_ig7tw")
+
+[node name="Button" type="Button" parent="." unique_id=1517912550]
+offset_left = 383.0
+offset_top = 284.0
+offset_right = 737.0
+offset_bottom = 411.0
+text = "Click"
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1635617091]
+offset_left = 402.0
+offset_top = 173.0
+offset_right = 442.0
+offset_bottom = 196.0
+text = "0"
