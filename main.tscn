@@ -2,19 +2,30 @@
 
 [ext_resource type="Script" uid="uid://dqmb04hfrjtbt" path="res://ButtonScript.cs" id="1_ig7tw"]
 
-[node name="Node2D" type="Node2D" unique_id=284072996]
+[node name="RootNode2D" type="Node2D" unique_id=284072996]
 script = ExtResource("1_ig7tw")
 
-[node name="Button" type="Button" parent="." unique_id=1517912550]
-offset_left = 383.0
-offset_top = 284.0
-offset_right = 737.0
-offset_bottom = 411.0
+[node name="ScoreButton" type="Button" parent="." unique_id=1517912550]
+offset_left = 379.0
+offset_top = 404.0
+offset_right = 733.0
+offset_bottom = 531.0
 text = "Click"
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1635617091]
-offset_left = 402.0
-offset_top = 173.0
-offset_right = 442.0
-offset_bottom = 196.0
+offset_left = 375.0
+offset_top = 43.0
+offset_right = 415.0
+offset_bottom = 66.0
 text = "0"
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=594281350]
+
+[node name="UpgradeButton" type="Button" parent="." unique_id=763541981]
+offset_left = 597.0
+offset_top = 20.0
+offset_right = 947.0
+offset_bottom = 146.0
+text = "Upgrade!"
+
+[connection signal="timeout" from="ScoreTimer" to="." method="_OnTimerTimeout"]

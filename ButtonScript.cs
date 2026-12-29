@@ -4,27 +4,45 @@ using System;
 public partial class ButtonScript : Node
 {
 	public int _scoreValue = 0;
-	private Button _button;
+	private Button _ScoreButton;
+	private Button _UpgradeButton;
 	private Label _scoreLabel;
+	private Timer _timer;
+	private int _incrementValue = 0;
 	
 	public override void _Ready()
 	{
 		GD.Print("Hello from C#");
-		_button = GetNode<Button>("Button");
-		_button.Pressed += _OnButtonClicked;
+		_incrementValue = 1;
+
+		_ScoreButton = GetNode<Button>("ScoreButton");
+		_ScoreButton.Pressed += _OnScoreButtonClicked;
 		
+		_UpgradeButton = GetNode<Button>("UpgradeButton");
+		_UpgradeButton.Pressed += _OnUpgradeButtonClicked;
+
 		_scoreLabel = GetNode<Label>("ScoreLabel");
+		_timer = GetNode<Timer>("ScoreTimer");
+		_timer.Start();
+	}
+	
+	private void _OnTimerTimeout()
+	{
+		this._AddValue(this._incrementValue);
 	}
 	
 	public override void _Process(double delta)
 	{
-		this._AddValue(2);
 	}
 	
-	private void _OnButtonClicked()
+	private void _OnScoreButtonClicked()
 	{
-		GD.Print("Click from C#");
-		this._AddValue(1);
+		this._AddValue(this._incrementValue);
+	}
+
+	private void _OnUpgradeButtonClicked()
+	{
+		this._incrementValue += 1;
 	}
 	
 	private void _AddValue(int addValue)
